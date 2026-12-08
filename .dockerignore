@@ -1,0 +1,19 @@
+# Version control and documentation
+.git
+.gitignore
+*.md
+
+# Local dependencies (install these inside the container instead)
+node_modules/
+__pycache__/
+venv/
+
+# Secrets and local environment files
+.env
+*.pem
+.aws/
+
+# Logs and temporary build artifacts
+*.log
+dist/
+coverage/
