@@ -1,0 +1,31 @@
+- name: Sink Lhortener
+  hosts: all
+  become: true
+
+  tasks:
+    - name: install docker
+      ansible.builtin.include_role:
+        name: geerlingguy.docker
+
+    - name: update_repo
+      ansible.builtin.git:
+        repo: 'https://github.com/Conner43/F26-devops-final.git'
+        dest: ./F26-devops-final
+        version: master
+        update: true
+    
+    - name: docker? I hardler know her
+      community.docker.docker_image_build:
+        name: url-shortener
+        path: ./F26-devops-final
+    
+    - name: Run
+      community.docker.docker_container:
+        name: url-shortener
+        env: 
+          BASE_URL: "http://localhost:3000"
+        image: url-shortener
+        state: started
+        detach: true
+        published_ports:
+          - "127.0.0.1:3000:3000"
